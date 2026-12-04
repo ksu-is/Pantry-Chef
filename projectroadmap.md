@@ -3,7 +3,7 @@
 - [x] Build JSON persistence for pantry and fridge items in `pantry.py`
 - [x] Add expiration/urgency sorting to prioritize soon-to-expire ingredients
 - [x] Create `grocery.py` to format missing ingredients and export `grocery_list.txt`
-- [ ] Connect `recipes.py` and `grocery.py` to option `3. Find recipes` in `main.py`
+- [x] Connect `recipes.py` and `grocery.py` to option `3. Find recipes` in `main.py`
 - [ ] Rank recipes by fewest missing ingredients and urgent items used
 - [ ] Generate and export a missing-ingredients grocery list in `grocery.py`
 
