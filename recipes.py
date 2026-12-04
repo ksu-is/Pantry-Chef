@@ -1,3 +1,4 @@
+import re
 from recipe_scrapers import scrape_me
 
 DEFAULT_RECIPE_URLS = [
@@ -5,6 +6,20 @@ DEFAULT_RECIPE_URLS = [
     "https://www.allrecipes.com/recipe/24074/alysias-basic-meat-lasagna/",
     "https://www.allrecipes.com/recipe/229960/shrimp-scampi-with-pasta/",
 ]
+
+
+def normalize_ingredient(text: str) -> str:
+    cleaned = re.sub(r"[^a-z\s]", " ", text.lower())
+    normalized_words = []
+
+    for word in cleaned.split():
+        if word.endswith("ies") and len(word) > 4:
+            word = word[:-3] + "y"
+        elif word.endswith(("es", "s")) and not word.endswith("ss") and len(word) > 3:
+            word = word[:-2] if word.endswith(("ches", "shes", "xes", "zes", "oes")) else word[:-1]
+        normalized_words.append(word)
+
+    return " ".join(normalized_words)
 
 
 def fetch_recipe(url: str) -> dict | None:
@@ -26,10 +41,10 @@ def analyze_ingredients(recipe_ingredients: list[str], pantry_items: list[dict])
     urgent_matches = 0
 
     for line in recipe_ingredients:
-        lower_line = line.lower()
+        norm_line = normalize_ingredient(line)
         matched_items = [
             item for item in pantry_items
-            if item["name"].strip().lower() in lower_line
+            if normalize_ingredient(item["name"]) in norm_line
         ]
 
         if not matched_items:
