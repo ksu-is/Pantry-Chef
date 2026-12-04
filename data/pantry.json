@@ -3,5 +3,10 @@
     "name": "lettuce",
     "location": "fridge",
     "urgency": "medium"
+  },
+  {
+    "name": "cheese",
+    "location": "fridge",
+    "urgency": "low"
   }
 ]
