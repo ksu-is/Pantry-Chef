@@ -38,17 +38,23 @@ def handle_view_pantry(items: list[dict]) -> None:
 
 
 def handle_find_recipes(items: list[dict]) -> None:
-    print("\nChecking recipes against your pantry...")
-    ranked = rank_recipes(DEFAULT_RECIPE_URLS, items)
+    custom_url = input("\nPaste a recipe URL to check (or press Enter to use saved recipes): ").strip()
+    urls_to_check = [custom_url] if custom_url else DEFAULT_RECIPE_URLS
+
+    print("Checking recipes against your pantry...")
+    ranked = rank_recipes(urls_to_check, items)
 
     if not ranked:
         print("No recipes could be loaded right now.")
         return
 
-    print("\n--- Ranked Recipes (Fewest Missing Ingredients First) ---")
+    print("\n--- Ranked Recipes ---")
     for idx, recipe in enumerate(ranked, start=1):
         time_label = f"{recipe['total_time']} min" if recipe.get("total_time") else "time N/A"
-        print(f"{idx}. {recipe['title']} ({time_label}) - {recipe['missing_count']} missing")
+        print(
+            f"{idx}. {recipe['title']} ({time_label}) - "
+            f"{recipe['missing_count']} missing | {recipe['urgent_matches']} urgent items used"
+        )
 
     choice = input("\nEnter a recipe number to view missing items (or Enter to cancel): ").strip()
     if not choice.isdigit():

@@ -21,16 +21,23 @@ def fetch_recipe(url: str) -> dict | None:
         return None
 
 
-def find_missing_ingredients(recipe_ingredients: list[str], pantry_items: list[dict]) -> list[str]:
-    pantry_names = [item["name"].strip().lower() for item in pantry_items]
+def analyze_ingredients(recipe_ingredients: list[str], pantry_items: list[dict]) -> tuple[list[str], int]:
     missing = []
+    urgent_matches = 0
 
     for line in recipe_ingredients:
         lower_line = line.lower()
-        if not any(pantry_name in lower_line for pantry_name in pantry_names):
-            missing.append(line)
+        matched_items = [
+            item for item in pantry_items
+            if item["name"].strip().lower() in lower_line
+        ]
 
-    return missing
+        if not matched_items:
+            missing.append(line)
+        elif any(item.get("urgency") == "high" for item in matched_items):
+            urgent_matches += 1
+
+    return missing, urgent_matches
 
 
 def rank_recipes(urls: list[str], pantry_items: list[dict]) -> list[dict]:
@@ -41,9 +48,10 @@ def rank_recipes(urls: list[str], pantry_items: list[dict]) -> list[dict]:
         if not recipe:
             continue
 
-        missing = find_missing_ingredients(recipe["ingredients"], pantry_items)
+        missing, urgent_matches = analyze_ingredients(recipe["ingredients"], pantry_items)
         recipe["missing"] = missing
         recipe["missing_count"] = len(missing)
+        recipe["urgent_matches"] = urgent_matches
         ranked.append(recipe)
 
-    return sorted(ranked, key=lambda r: r["missing_count"])
+    return sorted(ranked, key=lambda r: (r["missing_count"], -r["urgent_matches"]))
