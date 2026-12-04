@@ -126,3 +126,16 @@ our `project ideas wall <https://github.com/hhursev/recipe-scrapers/issues/9>`_ 
 or to share your own project!
 
 Hello this is my edit!
+## Project Overview
+
+**Pantry-Chef** helps users track pantry ingredients by urgency, rank recipes by fewest missing ingredients and high-urgency matches, and export aisle-grouped grocery lists (`grocery_list.txt`).
+
+* **Overview Slide:** (https://docs.google.com/presentation/d/1FagoUQi_YNOWakpnBubafjCB5no4tg2_xR--z6zEIVk/edit?usp=sharing)
+
+## Repository Structure
+
+* `main.py` — CLI menu loop and interactive workflows (add item, view pantry, find recipes, export grocery list).
+* `pantry.py` — JSON persistence (`data/pantry.json`) and urgency-based sorting (`high`, `medium`, `low`).
+* `recipes.py` — Ingredient normalization, `recipe-scrapers` integration, missing-item analysis, and recipe ranking.
+* `grocery.py` — Store-aisle categorization and `grocery_list.txt` export.
+* `projectroadmap.md` — Sprint progress and completed milestones.
